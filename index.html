@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">🍲 <span>Recipe</span> Tracker</div>
+    <button class="btn primary" id="addBtn">+ New recipe</button>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <input type="search" id="search" placeholder="Search recipes or ingredients…" aria-label="Search recipes">
+      <div class="filters" id="filters"></div>
+      <label class="fav-toggle"><input type="checkbox" id="favOnly"> ★ Favourites only</label>
+    </section>
+
+    <p class="count" id="count"></p>
+    <section class="grid" id="grid"></section>
+    <p class="empty" id="empty" hidden>No recipes match. Try a different search, or add one!</p>
+  </main>
+
+  <!-- View recipe -->
+  <dialog id="viewDialog">
+    <article id="viewBody"></article>
+  </dialog>
+
+  <!-- Add / edit recipe -->
+  <dialog id="formDialog">
+    <form id="form" method="dialog">
+      <h2 id="formTitle">New recipe</h2>
+      <label>Name <input name="title" required maxlength="60"></label>
+      <div class="row">
+        <label>Category
+          <select name="category">
+            <option>Breakfast</option><option>Lunch</option><option>Dinner</option>
+            <option>Dessert</option><option>Snack</option>
+          </select>
+        </label>
+        <label>Time (mins) <input name="time" type="number" min="1" max="1440" value="30" required></label>
+        <label>Serves <input name="serves" type="number" min="1" max="50" value="2" required></label>
+      </div>
+      <label>Emoji <input name="emoji" maxlength="4" value="🍽️"></label>
+      <label>Ingredients <small>(one per line)</small><textarea name="ingredients" rows="5" required></textarea></label>
+      <label>Steps <small>(one per line)</small><textarea name="steps" rows="5" required></textarea></label>
+      <div class="actions">
+        <button type="button" class="btn" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn primary">Save recipe</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
